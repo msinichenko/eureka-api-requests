@@ -1,0 +1,25 @@
+meta {
+  name: getTransactionStatusById
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://kong-{{folio}}.{{domain}}/transactions/:dcbTransactionId/status
+  body: none
+  auth: inherit
+}
+
+params:path {
+  dcbTransactionId: a74af3df-994e-4e96-85a5-1d772911e3fe
+}
+
+headers {
+  x-okapi-tenant: {{realm}}
+  x-okapi-token: {{okapi-token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
